@@ -1,0 +1,13 @@
+28 millions de vies / 28 million lives
+Copyright (c) 2026 Vizconti
+
+This work (text, charts and code) is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+You are free to share and adapt it, including commercially, provided you give credit:
+"Vizconti, 28 millions de vies" with a link to the project.
+
+Third-party components keep their own licences:
+- D3 (src/site/d3.min.js): ISC License, Copyright Mike Bostock
+- Fraunces and Inter (src/site/*.woff2): SIL Open Font License 1.1
+- Data: INSEE, Licence Ouverte / Open Licence 2.0

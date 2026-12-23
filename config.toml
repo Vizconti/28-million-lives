@@ -1,0 +1,107 @@
+# Migrations de vie : paramètres du projet. Tous les chemins sont relatifs à ce dossier.
+
+[chemins]
+raw    = "data/raw"      # fichiers de décès téléchargés, jamais modifiés
+ref    = "data/ref"      # référentiels : COG, bassins de vie, centroïdes, oppositions
+base   = "data/base"     # tables calculées (Parquet)
+base_duckdb = "data/migrations.duckdb"
+sorties = "sorties"      # CSV, graphes HTML
+
+[telechargement]
+decennies = [1970, 1980, 1990, 2000, 2010]
+annees = [2020, 2021, 2022, 2023, 2024, 2025]   # fichiers annuels INSEE
+mois_2026 = false        # true : ajoute les fichiers mensuels 2026 disponibles
+cog = 2026
+
+[duckdb]
+memory_limit = "6GB"     # à baisser si le PC a peu de RAM
+threads = 0              # 0 = automatique
+
+[analyse]
+origine = "75112"        # commune d'origine pour 40_natifs_commune.py
+seuil_diffusion = 10     # effectif minimal d'une case dans ce qui sort du PC
+
+[v15]
+fenetre = 30             # jours affichés autour de l'anniversaire
+permutations = 3         # nombre de tirages pour l'attendu
+graine = 0.42
+
+[v15b]
+attendu_min = 400        # décès attendus le jour J par point de la courbe (âges regroupés en dessous)
+age_max = 105            # dernier point = cet âge et plus
+couronne_min = 4         # jours de référence autour de l'anniversaire : de 4 ...
+couronne_max = 30        # ... à 30 jours avant et après
+annee_min = 1973         # fichier incomplet avant
+exclure_1er_janvier = true
+lissage = 5              # courbe : moyenne mobile sur 5 ans d'âge (0 = pas de lissage)
+
+[m2]
+cohortes = [[1920, 1929], [1935, 1944], [1945, 1950], [1955, 1964], [1975, 1989]]
+ages_avant = [75, 70, 60, 60, 35]   # « morts avant X ans » pour chaque cohorte (au plus 2025 - dernière année)
+seuils = [500, 500, 300, 300, 200]  # morts minimum dans l'intervalle d'âge, par prénom, sexe et cohorte
+naissances_min = 2000               # naissances minimum du prénom dans la cohorte
+top = 15                            # prénoms affichés en haut et en bas du classement
+nuages = [[1945, 1955, 60], [1975, 1985, 40]]   # nuages façon Coulmont : [nés de, à, morts avant X ans]
+nuage_naissances_min = 3000         # prénoms affichés dans le nuage (naissances minimum)
+suivis = ["JACKY", "PHILIPPE", "CHARLES", "KEVIN", "DYLAN", "THIERRY", "PASCAL", "FRANCK", "NATHALIE", "SANDRINE", "JESSICA", "ODILE"]
+
+[v1]
+deces_de = 1972                  # socle fiable
+solde_nes_avant = 1940           # carte « où l'on vient mourir » : nés avant (limite l'effet maternité)
+distance_min_km = 150            # V2 : seulement les flux entre départements distants de plus de X km
+simplification = 0.004           # simplification des contours de BV (degrés) pour alléger la page
+
+[v1.diasporas]
+# Le menu contient déjà : 13 régions, 96 départements, DOM, Algérie française / après 1962, Maroc, Tunisie,
+# Italie, Espagne, Portugal, Pologne, Belgique, Allemagne, Suisse, Royaume-Uni, Turquie, ex-Indochine,
+# Afrique subsaharienne, nés à l'étranger, Paris intra-muros, Massif central (liste DIASPORAS dans V1_matrice_flux.py).
+# Pour en ajouter : "Catégorie · libellé" = "condition SQL sur deces_n", par exemple :
+# "Pays · Arménie" = "upper(coalesce(pays_naiss,'')) LIKE 'ARMENIE%'"
+
+[v2]
+flux_max = 150                   # paires de départements disponibles dans la page (on en montre N à la fois, réglable)
+secondes_par_decennie = 6        # vitesse de l'animation
+# distance minimale : celle de [v1] (distance_min_km)
+
+[m3]
+generations = [[1850, 1914], [1915, 1944], [1945, 2025]]   # naissances : berceau = 1re tranche
+berceau_min = 30         # porteurs nés dans la 1re tranche, minimum pour situer un berceau
+localise_min = 0.4       # nom « localisé » : au moins 40 % de ces porteurs anciens nés dans le même département
+noms_min = 300           # porteurs décédés minimum pour figurer dans « tape ton nom » (plus haut = page plus légère)
+
+[m3b]
+# liste rouge : EX éteint (aucune naissance après 1920), CR dernière naissance 1921-1970, EN 1971-1980, VU 1981-1990, NT en déclin
+porteurs_min = 5         # petits noms (absents du fichier des noms) : porteurs décédés minimum, tous nés avant 1921
+declin = 0.1             # NT : naissances 1991-2000 < 10 % de la meilleure décennie
+table_max = 1000         # noms par catégorie dans le tableau de la page
+fiches = 12              # fiches par catégorie (les plus portés)
+[m4]
+# jumeaux : même nom de naissance, même date de naissance, même commune, prénoms différents
+nes_de = 1880            # générations étudiées ...
+nes_a = 1959             # ... jusqu'à (les années après fiable_a sont grisées : les deux jumeaux doivent déjà être morts)
+fiable_a = 1949
+ecart_de = 1890          # écart entre les deux décès : générations presque éteintes seulement
+ecart_a = 1925
+decalages = [7, 14, 21, 28]   # témoin des homonymes fortuits : mêmes nom et commune, nés à N jours d'écart
+tirages = 5              # paires tirées au hasard par paire de jumeaux (témoin des écarts)
+ecart_max = 45           # dernière tranche d'écart (ans)
+
+[site]
+an_min = 1972            # première année de décès affichée partout (1970-1971 incomplètes)
+simplification = 0.005   # contours des cartes du site (degrés) : plus haut = page plus légère
+noms_min = 1000          # « tape ton nom » : porteurs décédés minimum
+noms_max = 8000          # ... et au plus ce nombre de noms (les plus portés)
+liste_rouge_max = 300    # noms par catégorie dans la liste rouge
+publication = "docs"     # dossier prêt à publier (GitHub Pages : branche main, dossier /docs)
+url = "https://vizconti.github.io/28-million-lives/"   # adresse publique du site, avec / final
+v5_effectif = 3000       # même valeur que --effectif de V5
+
+[m5]
+# Où fallait-il naître pour vivre vieux ? espérance de vie à 70 ans par lieu de naissance (générations éteintes)
+nes_de = 1903            # 70 ans en 1973 : fichier complet (1970-1972 incomplets)
+nes_a = 1920             # 105 ans en 2025 : survivants négligeables ; au-delà, des vivants manquent
+age_min = 70
+commune_min = 300        # classement des communes : natifs morts à 70+ minimum
+recherche_min = 50       # « tape ta commune » : natifs minimum
+top = 25                 # communes en tête et en queue du classement
+simplification = 0.004   # contours des cartes (degrés)

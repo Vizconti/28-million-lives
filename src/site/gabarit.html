@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>28 millions de vies</title>
+<meta name="description" content="28 millions de vies, une ligne chacune : ce que le fichier des personnes décédées de l'INSEE raconte de la France qui bouge.">
+<meta name="author" content="Vizconti">
+<meta property="og:site_name" content="Vizconti">
+<meta property="og:type" content="website">
+<meta property="og:title" content="28 millions de vies">
+<meta property="og:description" content="Une ligne par personne : ce que le fichier des personnes décédées de l'INSEE raconte de la France qui bouge.">
+<meta property="og:url" content="/*URL*/">
+<meta property="og:image" content="/*URL*/vizconti_og_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="/*URL*/">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple_touch_icon_180.png">
+<style>
+/*FONTES*/
+/*CSS*/
+</style>
+</head>
+<body>
+<a class="saut" href="#fichier" data-t="aller"></a>
+<nav class="barre sur-nuit" id="barre">
+  <a class="logo" href="#haut" data-t="logo">28 millions <i>de</i> vies</a>
+  <ol id="menu">
+    <li><a href="#fichier"><span>0</span><b data-t="nav.fichier"></b></a></li>
+    <li><a href="#exode"><span>1</span><b data-t="nav.exode"></b></a></li>
+    <li><a href="#naitre"><span>2</span><b data-t="nav.naitre"></b></a></li>
+    <li><a href="#nom"><span>3</span><b data-t="nav.nom"></b></a></li>
+    <li><a href="#prenom"><span>4</span><b data-t="nav.prenom"></b></a></li>
+    <li><a href="#apropos"><span>·</span><b data-t="nav.apropos"></b></a></li>
+  </ol>
+  <div class="langue" role="group" aria-label="Langue / Language">
+    <button data-lang="fr" aria-pressed="true">FR</button><button data-lang="en" aria-pressed="false">EN</button>
+  </div>
+  <div class="progression" id="progression"></div>
+</nav>
+
+<header class="ouverture" id="haut">
+  <div class="cadre">
+    <div class="surtitre" data-t="hero.surtitre"></div>
+    <h1 data-t="hero.titre"></h1>
+    <a class="vz-par" href="#apropos" data-t="marque.par"></a>
+    <div class="entree">
+      <p class="chapeau" data-t="hero.chapeau"></p>
+      <div class="compteur-bloc"><div class="compteur" id="compteur">0</div><div class="compteur-l" data-t="hero.compteur"></div></div>
+    </div>
+    <div class="points-bloc" style="margin-top:36px">
+      <canvas id="points" height="420" role="img"></canvas>
+      <div class="points-legende"><span data-t="hero.unite"></span><span data-t="hero.lire"></span></div>
+    </div>
+  </div>
+  <a class="descendre" href="#fichier" data-t="hero.descendre"></a>
+</header>
+
+<section id="fichier">
+  <div class="chapitre-tete"><span class="no">0</span><span class="nom" data-t="fichier.nom"></span></div>
+  <div class="col revele">
+    <h2 data-t="fichier.titre"></h2>
+    <p class="lede" data-t="fichier.lede"></p>
+  </div>
+  <div class="fiche revele" id="fiche"></div>
+  <div class="col revele" style="margin-top:44px">
+    <p data-t="fichier.p1"></p>
+    <p data-t="fichier.p2"></p>
+  </div>
+  <div class="chiffres revele" id="chiffres"></div>
+  <div class="col revele" style="margin-top:72px"><h3 style="margin-top:0" data-t="fichier.parcours"></h3></div>
+  <div class="parcours revele">
+    <a href="#exode"><div class="no">1</div><div class="t" data-t="nav.exode"></div><div class="d" data-t="parcours.exode"></div></a>
+    <a href="#naitre"><div class="no">2</div><div class="t" data-t="nav.naitre"></div><div class="d" data-t="parcours.naitre"></div></a>
+    <a href="#nom"><div class="no">3</div><div class="t" data-t="nav.nom"></div><div class="d" data-t="parcours.nom"></div></a>
+    <a href="#prenom"><div class="no">4</div><div class="t" data-t="nav.prenom"></div><div class="d" data-t="parcours.prenom"></div></a>
+  </div>
+</section>
+
+<section id="exode">
+  <div class="chapitre-tete"><span class="no">1</span><span class="nom" data-t="nav.exode"></span></div>
+  <div class="col revele">
+    <h2 data-t="exode.titre"></h2>
+    <p class="lede" data-t="exode.lede"></p>
+    <h3 data-t="v1.titre"></h3>
+    <p data-t="v1.texte"></p>
+  </div>
+  <figure class="graphe revele" id="v1"></figure>
+  <div class="col revele">
+    <h3 data-t="v1b.titre"></h3>
+    <p data-t="v1b.texte"></p>
+  </div>
+  <figure class="graphe revele" id="v1b"></figure>
+</section>
+
+<section id="naitre">
+  <div class="chapitre-tete"><span class="no">2</span><span class="nom" data-t="nav.naitre"></span></div>
+  <div class="col revele">
+    <h2 data-t="naitre.titre"></h2>
+    <p class="lede" data-t="naitre.lede"></p>
+    <h3 data-t="v12.titre"></h3>
+    <p data-t="v12.texte"></p>
+  </div>
+  <figure class="graphe revele" id="v12"></figure>
+  <div class="col revele">
+    <h3 data-t="v15.titre"></h3>
+    <p data-t="v15.texte"></p>
+  </div>
+  <figure class="graphe revele" id="v15"></figure>
+  <div class="col revele">
+    <h3 data-t="v5.titre"></h3>
+    <p data-t="v5.texte"></p>
+    <figure class="graphe" id="v5"></figure>
+  </div>
+  <div class="col revele">
+    <h3 data-t="m5.titre"></h3>
+    <p data-t="m5.texte"></p>
+  </div>
+  <figure class="graphe revele" id="m5"></figure>
+</section>
+
+<section id="nom">
+  <div class="chapitre-tete"><span class="no">3</span><span class="nom" data-t="nav.nom"></span></div>
+  <div class="col revele">
+    <h2 data-t="nom.titre"></h2>
+    <p class="lede" data-t="nom.lede"></p>
+    <h3 data-t="m3.titre"></h3>
+    <p data-t="m3.texte"></p>
+  </div>
+  <figure class="graphe revele" id="m3"></figure>
+  <div class="col revele">
+    <h3 data-t="m3n.titre"></h3>
+    <p data-t="m3n.texte"></p>
+  </div>
+  <figure class="graphe revele" id="m3n"></figure>
+  <div class="col revele">
+    <h3 data-t="m3b.titre"></h3>
+    <p data-t="m3b.texte"></p>
+  </div>
+  <figure class="graphe revele" id="m3b"></figure>
+  <aside class="encart revele" id="jumeaux">
+    <div class="encart-tete" data-t="m4.surtitre"></div>
+    <h3 data-t="m4.titre"></h3>
+    <p data-t="m4.texte"></p>
+    <figure class="graphe" id="m4"></figure>
+  </aside>
+</section>
+
+<section id="prenom">
+  <div class="chapitre-tete"><span class="no">4</span><span class="nom" data-t="nav.prenom"></span></div>
+  <div class="col revele">
+    <h2 data-t="prenom.titre"></h2>
+    <p class="lede" data-t="prenom.lede"></p>
+  </div>
+  <figure class="graphe revele" id="m2"></figure>
+</section>
+
+<section id="apropos" class="apropos">
+  <div class="col">
+    <div class="chapitre-tete" style="padding-left:0;padding-right:0"><span class="no">·</span><span class="nom" data-t="nav.apropos"></span></div>
+    <div class="vz-bloc">
+      <picture class="vz-animation">
+        <source media="(prefers-reduced-motion: reduce)" srcset="/*LOGO_FIXE*/">
+        <img src="/*ANIMATION*/" width="480" height="480" alt="">
+      </picture>
+      <h2 data-t="marque.qui"></h2>
+      <div data-t="marque.bloc"></div>
+    </div>
+    <h2 data-t="apropos.titre"></h2>
+    <dl id="apropos-dl"></dl>
+  </div>
+</section>
+<footer>
+  <div class="pied-marque">
+    <a class="vz-signature" href="#apropos"><svg viewBox="166 172 692 692" aria-hidden="true"><g fill="currentColor"><circle cx="252" cy="255" r="66"/><circle cx="772" cy="255" r="66"/><circle cx="338.7" cy="430" r="66"/><circle cx="685.3" cy="430" r="66"/><circle cx="425.3" cy="605" r="66"/><circle cx="598.7" cy="605" r="66"/></g><circle cx="512" cy="780" r="66" fill="var(--vz-accent, currentColor)"/></svg><span data-t="marque.pied"></span></a>
+    <a class="vz-soutien" href="https://liberapay.com/Vizconti" data-t="marque.soutenir"></a>
+  </div>
+  <div data-t="pied"></div>
+</footer>
+<div class="bulle" id="bulle"></div>
+
+<script id="donnees" type="application/json">/*DONNEES*/</script>
+<script>/*D3*/</script>
+<script>/*I18N*/</script>
+<script>/*JS*/</script>
+</body>
+</html>
